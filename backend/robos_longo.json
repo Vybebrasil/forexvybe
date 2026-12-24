@@ -1,0 +1,218 @@
+{
+ "tartaruga": {
+  "tipo": "empate",
+  "txt": "Não dá para separar de sorte: sem vantagem provada.",
+  "trades": 598,
+  "desde": 2002,
+  "liquido": 0.083,
+  "bruto": 0.087
+ },
+ "brooks_scalper": {
+  "tipo": "tecnica",
+  "txt": "As entradas já perdem antes de pagar custos.",
+  "trades": 2392,
+  "desde": 2026,
+  "liquido": -0.264,
+  "bruto": -0.057
+ },
+ "brooks_swing": {
+  "tipo": "custo",
+  "txt": "Sem custos ele empata. Spread e comissão fazem ele perder.",
+  "trades": 1891,
+  "desde": 2019,
+  "liquido": -0.112,
+  "bruto": -0.025
+ },
+ "caca_falso": {
+  "tipo": "custo",
+  "txt": "Sem custos ele empata. Spread e comissão fazem ele perder.",
+  "trades": 4198,
+  "desde": 2024,
+  "liquido": -0.177,
+  "bruto": -0.043
+ },
+ "londres": {
+  "tipo": "empate",
+  "txt": "Não dá para separar de sorte: sem vantagem provada.",
+  "trades": 924,
+  "desde": 2024,
+  "liquido": 0.007,
+  "bruto": 0.043
+ },
+ "londres_inv": {
+  "tipo": "empate",
+  "txt": "Não dá para separar de sorte: sem vantagem provada.",
+  "trades": 444,
+  "desde": 2024,
+  "liquido": -0.047,
+  "bruto": 0.215
+ },
+ "brooks_disciplinado": {
+  "tipo": "custo",
+  "txt": "Sem custos ele empata. Spread e comissão fazem ele perder.",
+  "trades": 1297,
+  "desde": 2024,
+  "liquido": -0.117,
+  "bruto": 0.004
+ },
+ "brooks_fiel": {
+  "tipo": "empate",
+  "txt": "Não dá para separar de sorte: sem vantagem provada.",
+  "trades": 851,
+  "desde": 2019,
+  "liquido": -0.057,
+  "bruto": 0.046
+ },
+ "spike_canal": {
+  "tipo": "empate",
+  "txt": "Não dá para separar de sorte: sem vantagem provada.",
+  "trades": 285,
+  "desde": 2024,
+  "liquido": 0.037,
+  "bruto": 0.142
+ },
+ "brooks_forca": {
+  "tipo": "tecnica",
+  "txt": "As entradas já perdem antes de pagar custos.",
+  "trades": 3570,
+  "desde": 2024,
+  "liquido": -0.255,
+  "bruto": -0.103
+ },
+ "brooks_range": {
+  "tipo": "empate",
+  "txt": "Não dá para separar de sorte: sem vantagem provada.",
+  "trades": 393,
+  "desde": 2024,
+  "liquido": -0.065,
+  "bruto": 0.093
+ },
+ "elastico": {
+  "tipo": "custo",
+  "txt": "Sem custos ele empata. Spread e comissão fazem ele perder.",
+  "trades": 6591,
+  "desde": 2019,
+  "liquido": -0.065,
+  "bruto": -0.022
+ },
+ "smc": {
+  "tipo": "custo",
+  "txt": "Sem custos ele empata. Spread e comissão fazem ele perder.",
+  "trades": 13495,
+  "desde": 2024,
+  "liquido": -0.277,
+  "bruto": -0.054
+ },
+ "acaso": {
+  "tipo": "custo",
+  "txt": "Sem custos ele empata. Spread e comissão fazem ele perder.",
+  "trades": 6342,
+  "desde": 2019,
+  "liquido": -0.084,
+  "bruto": -0.04
+ },
+ "equipe": {
+  "tipo": "empate",
+  "txt": "Ganha pouco, e juntar não fez milagre: Larry Williams e Andrea Unger costumam ganhar e perder nos mesmos meses. Ainda pode ser sorte.",
+  "trades": 2981,
+  "desde": 2024,
+  "liquido": 0.037,
+  "bruto": 0.059
+ },
+ "kotegawa": {
+  "tipo": "empate",
+  "txt": "Não dá para separar de sorte: sem vantagem provada.",
+  "trades": 915,
+  "desde": 2019,
+  "liquido": -0.071,
+  "bruto": -0.058
+ },
+ "tudor_jones": {
+  "tipo": "ganhou",
+  "txt": "Ganhou nos pares dele, mas perdeu em pares que nunca tinha operado. Ainda pode ser sorte.",
+  "trades": 864,
+  "desde": 2001,
+  "liquido": 0.106,
+  "bruto": 0.11
+ },
+ "dennis": {
+  "tipo": "empate",
+  "txt": "Não dá para separar de sorte: sem vantagem provada.",
+  "trades": 1124,
+  "desde": 2001,
+  "liquido": 0.015,
+  "bruto": 0.02
+ },
+ "seykota": {
+  "tipo": "empate",
+  "txt": "Não dá para separar de sorte: sem vantagem provada.",
+  "trades": 365,
+  "desde": 2001,
+  "liquido": 0.328,
+  "bruto": 0.331
+ },
+ "raschke_grail": {
+  "tipo": "tecnica",
+  "txt": "As entradas já perdem antes de pagar custos.",
+  "trades": 2420,
+  "desde": 2019,
+  "liquido": -0.2,
+  "bruto": -0.129
+ },
+ "raschke_soup": {
+  "tipo": "empate",
+  "txt": "Não dá para separar de sorte: sem vantagem provada.",
+  "trades": 1783,
+  "desde": 2019,
+  "liquido": -0.166,
+  "bruto": -0.087
+ },
+ "larry_fiel": {
+  "tipo": "empate",
+  "txt": "Melhor resultado entre as 22 versões testadas, mas pequeno: cerca de 6% do valor arriscado por operação. Positivo em velas de 15 minutos desde dez/2024, mesmo contando as dúvidas contra ele, mas zero a zero nos últimos 10 meses. De 2019 a 2024 só há vela de 1 hora, e o resultado depende de como se contam as dúvidas. Ainda pode ser sorte.",
+  "trades": 1284,
+  "desde": 2024,
+  "liquido": 0.069,
+  "bruto": 0.094
+ },
+ "unger": {
+  "tipo": "empate",
+  "txt": "Ganha pouco e não passou em tudo. Quando não dá para saber o que veio primeiro dentro da vela e a dúvida conta contra ele, o ganho cai pela metade, e em pares novos ele perde. Quase todo o lucro veio do dólar/iene e do ouro.",
+  "trades": 1191,
+  "desde": 2024,
+  "liquido": 0.035,
+  "bruto": 0.061
+ },
+ "connors": {
+  "tipo": "empate",
+  "txt": "Não dá para separar de sorte: sem vantagem provada.",
+  "trades": 2705,
+  "desde": 2019,
+  "liquido": -0.002,
+  "bruto": 0.007
+ },
+ "bollinger": {
+  "tipo": "empate",
+  "txt": "Não dá para separar de sorte: sem vantagem provada.",
+  "trades": 1237,
+  "desde": 2019,
+  "liquido": -0.08,
+  "bruto": -0.023
+ },
+ "livermore": {
+  "tipo": "empate",
+  "txt": "Não dá para separar de sorte: sem vantagem provada.",
+  "trades": 331,
+  "desde": 2001,
+  "liquido": -0.0,
+  "bruto": 0.005
+ },
+ "londres_parado": {
+  "tipo": "pista",
+  "txt": "É uma pista, não uma prova: o corte foi escolhido depois de ver esses dados.",
+  "trades": 624,
+  "desde": 2011,
+  "liquido": 0.118,
+  "bruto": 0.177
+ }
+}

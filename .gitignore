@@ -1,0 +1,8 @@
+# dados pessoais: chave de acesso, conta, ordens, diario, velas
+dados/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+*.log

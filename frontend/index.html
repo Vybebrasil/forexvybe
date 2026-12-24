@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForexVybe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1f23'/%3E%3Cpath d='M11 6v20M21 6v20' stroke='%23e8eaec' stroke-width='2'/%3E%3Crect x='8' y='11' width='6' height='10' fill='%23e8eaec'/%3E%3Crect x='18' y='9' width='6' height='9' fill='%23e8eaec'/%3E%3C/svg%3E">
+</head>
+<body>
+<nav id="rail" aria-label="Páginas">
+  <button data-page="central"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v3M7 15v5M17 4v5M17 16v4"/><rect x="4.5" y="7" width="5" height="8" rx="1"/><rect x="14.5" y="9" width="5" height="7" rx="1"/></svg></span>Gráfico</button>
+  <button data-page="tendencias"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5.5-6 4 3.5L20 7M15 7h5v5"/></svg></span>Tendências</button>
+  <button data-page="moedas"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h14l-4-4M20 15H6l4 4"/></svg></span>Moedas</button>
+  <button data-page="noticias"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11v14H6.5A2.5 2.5 0 014 16.5V6a1 1 0 011-1zM16 9h4v7.5a2.5 2.5 0 01-2.5 2.5H16M8 9h4M8 13h4"/></svg></span>Notícias</button>
+  <button data-page="dia"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>Diário</button>
+  <button data-page="projecao"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 15l4-4 3 2 5-6"/></svg></span>Projeção</button>
+  <button data-page="treino"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M10.5 9l4 3-4 3z"/></svg></span>Treino</button>
+  <button data-page="operadores"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2.5"/><path d="M12 8V4.5M9.5 13v1.5M14.5 13v1.5M2.5 12.5v3M21.5 12.5v3"/></svg></span>Robôs</button>
+  <button data-page="stats"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6M10 4v6l-5 8.2A1.2 1.2 0 006 20h12a1.2 1.2 0 001-1.8L14 10V4M8 15h8"/></svg></span>Testes</button>
+  <button data-page="ajustes" class=fim><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>Ajustes</button>
+</nav>
+<header id="topo">
+  <button class="marca" data-page="central">ForexVybe</button>
+  <div id="ticker" class="ticker" aria-label="Cotações"></div>
+  <div class="topo-dir">
+    <button type="button" id="btn-sessao" class="sessao" title="Ver o horário de cada bolsa" aria-expanded="false"><b id="sessao-nome">–</b> <span id="sessao-sub"></span></button>
+    <span class="conn" title="Conexão com o MetaTrader 5"><span id="conn-dot" class="dot"></span><span id="status">conectando…</span></span>
+    <button id="btn-busca" class="ico" title="Buscar par, tempo ou página (Ctrl+K)" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg></button>
+    <button id="btn-alertas" class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 0112 0v6l1.5 2h-15zM10 21h4"/><path class="corte" d="M4 4l16 17"/></svg></button>
+    <button id="btn-ajuda" class="ico" title="Ajuda" aria-label="Ajuda"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 114 1.5c-.9.8-1.8 1.2-1.8 2.4M12 16.4v.1"/></svg></button>
+  </div>
+</header>
+<div id="horas-pop" class="horas-pop" hidden></div>
+<div id="alarme" class="alarme" hidden></div>
+
+<div id="aviso" role="status" aria-live="assertive" hidden></div>
+<main id="main">
+  <!-- ===================== GRÁFICO ===================== -->
+  <section class="page" id="page-central">
+    <div class="term">
+      <div class="term-main">
+        <nav id="abas-pares" aria-label="Pares abertos"></nav>
+        <header class="chart-head">
+          <div class="sym-block">
+            <button id="symbol" title="Trocar de par (Ctrl+K)"></button>
+            <span id="preco" class="preco">–</span><span id="var24" class="var24">–</span>
+          </div>
+          <div class="chart-ctrl">
+            <div id="tfs" class="segmented" aria-label="Tempo gráfico"></div>
+            <label class="ver-como" title="Ver o gráfico com os olhos de um robô"><select id="ver-como" aria-label="Ver como"><option value="">Minha visão</option></select></label>
+            <button id="btn-boleta" class="btn-primary" aria-expanded="false" title="Comprar, vender, fechar e mudar o stop">Operar</button>
+            <button id="btn-calc" class="btn-ghost" aria-expanded="false" title="Calcular o lote pela entrada e pelo stop">Lote</button>
+            <button id="btn-ind" class="btn-ghost">Indicadores</button>
+            <div class="pop-wrap"><button id="btn-camadas" class="btn-ghost" aria-label="O que mostrar"><span class="so-largo">O que mostrar</span><span class="so-cel">Mostrar</span></button><div id="camadas-pop" class="popover" hidden></div></div>
+            <button id="btn-lado" class="ico" title="Esconder ou mostrar o painel da direita (F)" aria-label="Painel da direita"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M14.5 5v14"/></svg></button>
+          </div>
+        </header>
+        <div id="resumo-par" hidden></div>
+        <div class="chart-body">
+              <nav id="tools" class="tools" aria-label="Ferramentas de desenho"></nav>
+              <div id="chart-wrap">
+                <div id="chart"></div>
+                <canvas id="overlay"></canvas>
+                <div id="legend"></div><div id="ind-legenda"></div>
+                <div id="conta-vela" hidden></div><div id="marco-card" hidden></div><div id="trade-card" hidden></div><div id="padrao-card" hidden></div><div id="op-aviso" role="status" hidden></div><div id="nt-faixa" hidden></div>
+              </div>
+        </div>
+        <div id="ind-paineis"></div>
+        <div id="ctx-wrap" class="off"><div id="ctx-chart"></div><div id="ctx-legend" class="ctx-legend"></div></div>
+        <section class="baixo">
+          <div class="abas" role="tablist" data-grupo="baixo" data-fecha><button role="tab" data-aba="posicoes">Posições abertas</button><button role="tab" data-aba="operadores">Robôs agora</button><button role="tab" data-aba="setups">Últimos setups</button><button role="tab" data-aba="noticias">Calendário <span id="eco-badge" class="badge-n" hidden></span></button><button role="tab" data-aba="horarios">Horários</button></div>
+          <div data-painel="baixo:posicoes"><div id="op-posicoes"></div><div id="op-analise" hidden></div></div>
+          <div data-painel="baixo:operadores"><div id="op-entradas"></div></div>
+          <div data-painel="baixo:setups"><div id="recentes" class="list"></div></div>
+          <div data-painel="baixo:noticias"><div id="eco"></div></div>
+          <div data-painel="baixo:horarios"><div id="horas-aba"></div></div>
+        </section>
+      </div>
+
+      <aside class="term-side">
+        <section id="decisao" class="decisao neutro">
+          <h2 id="d-titulo">Carregando…</h2>
+          <p id="d-motivo"></p>
+        </section>
+        <section id="op-mini" class="op-mini" hidden></section>
+        <section class="hoje-mini">
+          <div class="hm-l"><span>Banca</span><b id="hm-banca">–</b></div>
+          <div class="hm-l"><span>Hoje</span><b id="pl-dia">–</b></div>
+          <div class="hm-l" id="hm-ses" hidden><span id="hm-ses-n"></span><b id="hm-ses-v"></b></div>
+          <div id="hm-regua"></div>
+          <p id="lg-risco"></p>
+          <div id="hm-nova"></div>
+          <button type="button" class="link" id="ver-cabe" hidden>O plano não cabe na sua banca</button>
+          <button type="button" class="link" id="ver-revisao" hidden>De onde veio esse resultado</button>
+        </section>
+        <div id="doca" hidden><div id="boleta-card" hidden></div><div id="calc-card" hidden></div></div>
+        <div class="abas" role="tablist" data-grupo="lado"><button role="tab" data-aba="plano">Setup</button><button role="tab" data-aba="zonas">Zonas</button><button role="tab" data-aba="noticias">Notícias</button><button role="tab" data-aba="padroes">Padrões</button><button role="tab" data-aba="leitura">Leitura</button></div>
+        <div class="lado-corpo">
+          <div data-painel="lado:plano"><div id="radar-tile" hidden><div id="radar"></div></div><div id="setup-tile"><div id="ticket"></div></div></div>
+          <div data-painel="lado:zonas"><div id="mapa-zonas"></div></div>
+          <div data-painel="lado:noticias"><div id="movimentos"></div></div>
+          <div data-painel="lado:padroes"><div id="padroes"></div></div>
+          <div data-painel="lado:leitura"><div id="vies" class="vies"></div><div id="leitura"></div><div id="cenarios"></div></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== TREINO ===================== -->
+    <section class="page" id="page-treino">
+      <div class="page-head"><h1>Treino</h1><p>Um trecho antigo e real do mercado, sorteado, barra por barra. Decida sem ver o futuro. Nada aqui vai para a sua conta.</p></div>
+      <div class="tr-grid">
+        <article class="panel tr-main">
+          <div class="tr-bar"><span id="tr-info"></span><div>
+            <button id="tr-auto" class="btn-ghost">▶ Andar sozinho</button>
+            <button id="tr-passo" class="btn-primary" title="Espaço ou seta para a direita">Próxima barra</button></div></div>
+          <div id="tr-chart"></div>
+          <div class="tr-rod"><span id="tr-msg" role="status"></span><span id="tr-sessao"></span></div>
+        </article>
+        <div class="tr-lado">
+          <article class="panel"><div class="panel-h">Sessão</div>
+            <div class="tr-linha"><select id="tr-par" aria-label="Par"></select><select id="tr-tf" aria-label="Tempo gráfico"></select></div>
+            <button id="tr-nova" class="btn-ghost">Nova sessão</button></article>
+          <article class="panel"><div class="panel-h">Seu trade</div>
+            <label class="tr-campo">Por que entrar?<select id="tr-motivo"><option value="">escolha…</option></select></label>
+            <label class="tr-campo">Stop, em pips<input id="tr-stop" type="number" min="0.1" step="0.1"></label>
+            <label class="tr-campo">Alvo<select id="tr-alvo"><option value="1">1x o risco</option><option value="1.5">1,5x o risco</option><option value="2">2x o risco</option><option value="3">3x o risco</option></select></label>
+            <p class="hint">Ou clique no gráfico onde quer o stop: abaixo do preço prepara compra, acima prepara venda.</p>
+            <div class="tr-linha"><button id="tr-compra" class="tr-b compra">Comprar</button><button id="tr-venda" class="tr-b venda">Vender</button></div>
+            <div id="tr-pos" class="tr-pos"></div>
+            <button id="tr-sair" class="btn-ghost" hidden>Encerrar neste preço</button></article>
+          <article class="panel"><div class="panel-h">Seu placar de treino</div><div id="tr-placar"></div></article>
+        </div>
+      </div>
+    </section>
+
+
+  <!-- ===================== ROBÔS ===================== -->
+  <section class="page" id="page-operadores">
+    <div class="page-head"><h1>Robôs</h1><p>Cada um opera sozinho uma banca virtual, com os custos da sua conta. Serve para ver quais jeitos de operar se sustentam.</p></div>
+    <div class="abas" role="tablist" data-grupo="robos"><button role="tab" data-aba="placar">Placar</button><button role="tab" data-aba="lendas">Lendas</button><button role="tab" data-aba="sistemas">Sistemas</button><button role="tab" data-aba="quebraram">Quebraram a banca</button><button role="tab" data-aba="referencia">Sorteio</button></div>
+    <div data-painel="robos:placar"><div id="placar"></div>
+      <details class="saiba"><summary>Como ler esta tabela</summary><p><b>Ao vivo</b> conta só os trades que apareceram com o servidor ligado. <b>Retroativo</b> foi preenchido depois, pelo histórico. <b>Currículo</b> é simulação no histórico. O <b>Acaso</b> entra para lado sorteado: quem não ganha dele não tem vantagem. As <b>lendas</b> são robôs inspirados nas regras públicas de cada trader.</p></details></div>
+    <div id="op-cards"></div>
+  </section>
+
+  <!-- ===================== DIÁRIO ===================== -->
+  <section class="page" id="page-tendencias">
+    <div class="page-head mo-topo"><h1>Tendências</h1><div id="te-classe"></div></div>
+    <p id="te-resumo" class="hint" role="status"></p>
+    <div id="te-lista"></div>
+    <p class="hint" id="te-nota"></p>
+  </section>
+
+  <section class="page" id="page-moedas">
+    <div class="page-head mo-topo"><h1>Moedas</h1><div id="mo-per"></div></div>
+    <div id="mo-forca" class="mo-forca" aria-label="Força das moedas"></div>
+    <p class="hint">Quanto cada moeda subiu ou caiu, em média, contra as outras 7. Escolha uma para ver os pares dela.</p>
+    <div class="mo-cols">
+      <div><div class="mo-cab"><div id="mo-abas"></div><span id="mo-resumo"></span></div><div id="mo-pares"></div><h2>Manchetes</h2><div id="mo-news" class="mo-news"></div></div>
+      <div><h2 id="mo-titulo">–</h2><p id="mo-perfil" class="mo-perfil"></p><div id="mo-numeros" class="mo-numeros"></div><div id="mo-agenda" class="mo-agenda"></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-noticias">
+    <div class="page-head mo-topo"><h1>Notícias</h1><div class="nt-f"><div id="nt-moedas" class="segmented" role="group" aria-label="Moeda"></div><div id="nt-forte" class="segmented" role="group" aria-label="Importância"></div></div></div>
+    <div class="nt-cols"><div id="nt-lista"></div><div id="nt-det"></div></div>
+  </section>
+
+  <section class="page" id="page-dia">
+    <div class="page-head"><h1>Diário</h1></div>
+    <div class="abas" role="tablist" data-grupo="dia"><button role="tab" data-aba="hoje">Hoje</button><button role="tab" data-aba="revisao">Revisão</button><button role="tab" data-aba="calendario">Calendário</button><button role="tab" data-aba="trades">Trades</button><button role="tab" data-aba="raiox">Como eu opero</button></div>
+    <div data-painel="dia:hoje"><div class="duas">
+      <div><div id="pl-hoje"></div>
+        <h2>Trades de hoje</h2><div id="trades-hoje" class="list"></div></div>
+      <form id="pl-form" class="plano">
+        <h2>Meu plano</h2>
+        <label><span>Take da sessão<small data-s="stop_win_dia_pct"></small></span><span class="campo"><input name="stop_win_dia_pct" type="number" step="any" inputmode="decimal" required>%</span><b data-v="stop_win_dia_pct">–</b></label>
+        <label><span>Loss da sessão<small data-s="stop_loss_sessao_pct"></small></span><span class="campo"><input name="stop_loss_sessao_pct" type="number" step="any" inputmode="decimal" required>%</span><b data-v="stop_loss_sessao_pct">–</b></label>
+        <label><span>Loss do dia<small data-s="stop_loss_dia_pct"></small></span><span class="campo"><input name="stop_loss_dia_pct" type="number" step="any" inputmode="decimal" required>%</span><b data-v="stop_loss_dia_pct">–</b></label>
+        <label><span>Risco por trade<small data-s="risco_por_trade_pct"></small></span><span class="campo"><input name="risco_por_trade_pct" type="number" step="any" inputmode="decimal" required>%</span><b data-v="risco_por_trade_pct">–</b></label>
+        <label><span>Máximo de trades<small data-s="max_trades_dia"></small></span><span class="campo"><input name="max_trades_dia" type="number" step="1" inputmode="numeric" required></span><b data-v="max_trades_dia"></b></label>
+        <label><span>Sessões por dia<small data-s="max_sessoes_dia"></small></span><span class="campo"><input name="max_sessoes_dia" type="number" step="1" min="1" max="6" inputmode="numeric" required></span><b data-v="max_sessoes_dia"></b></label>
+        <label><span>Perdas seguidas<small data-s="max_perdas_seguidas"></small></span><span class="campo"><input name="max_perdas_seguidas" type="number" step="1" inputmode="numeric" required></span><b data-v="max_perdas_seguidas"></b></label>
+        <label><span>Loss da semana<small data-s="stop_loss_semana_pct"></small></span><span class="campo"><input name="stop_loss_semana_pct" type="number" step="any" inputmode="decimal" required>%</span><b data-v="stop_loss_semana_pct">–</b></label>
+        <p id="pl-msg" class="hint" role="status"></p>
+        <div id="pl-cabe" class="cabe" hidden></div>
+        <div class="acoes"><button type="submit" id="pl-salvar" class="btn-primary" hidden>Salvar plano</button><button type="button" id="pl-desfaz" class="btn-ghost" hidden>Desfazer</button></div>
+        <button type="button" class="link" data-page="projecao">Ver onde esse plano chega</button>
+      </form></div></div>
+    <div data-painel="dia:revisao"><div id="revisao"></div></div>
+    <div data-painel="dia:calendario"><div id="cal-stats" class="fatos"></div>
+      <div class="duas"><div id="cal"></div><div><h2 id="cal-dia-h">Dia</h2><button type="button" class="link" id="cal-revisao" hidden>Ver a revisão deste dia</button> <button type="button" class="link" id="cal-fora" hidden>Tirar este dia da análise</button><div id="cal-dia"></div></div></div></div>
+    <div data-painel="dia:trades"><div class="duas"><div><h2>Últimos 120 dias</h2><div id="trades-30" class="list"></div><div id="trades-fora"></div></div>
+      <div><h2>Em que setup eu ganho?</h2><p class="hint">Depois de marcar se seguiu o plano, diga o setup do trade. Com uns 100, esta tabela mostra onde você realmente ganha.</p>
+        <div id="diario-setups"></div><div id="diario-ses" style="margin-top:20px"></div><div id="diario-disc" style="margin-top:20px"></div></div></div></div>
+    <div data-painel="dia:raiox"><div id="raiox"></div>
+      <h2>Meus dias</h2><div id="pl-dias" class="fatos"></div>
+      <h2>Resultado por dia, 120 dias</h2><svg id="hist-chart" viewBox="0 0 300 90" preserveAspectRatio="none"></svg><div id="hist-kpis" class="fatos"></div></div>
+  </section>
+
+  <!-- ===================== PROJEÇÃO ===================== -->
+  <section class="page" id="page-projecao">
+    <div class="page-head"><h1>Projeção</h1><p>Onde a sua banca pode chegar com o seu take e o seu loss diário.</p></div>
+    <div class="pj">
+      <form id="pj-form" class="plano" autocomplete="off">
+        <label><span>Começo com</span><span class="campo"><input name="banca" type="number" step="0.01" min="1" inputmode="decimal"></span><b data-m></b></label>
+        <label><span>Take do dia</span><span class="campo"><input name="take" type="number" step="0.1" min="0.1" max="50" inputmode="decimal">%</span><b id="pj-take"></b></label>
+        <label><span>Loss do dia</span><span class="campo"><input name="loss" type="number" step="0.1" min="0.1" max="50" inputmode="decimal">%</span><b id="pj-loss"></b></label>
+        <div class="pj-dias"><label for="pj-p">De cada 10 dias, bato o take em <b id="pj-ptxt"></b></label>
+          <div class="pj-trilho"><input id="pj-p" name="p" type="range" min="0" max="10" step="0.5"><i id="pj-empate"></i></div>
+          <p class="hint" id="pj-emp-txt"></p></div>
+        <div class="pj-prazo"><span>Por</span><div class="segmented" id="pj-prazo"><button type="button" data-d="21">1 mês</button><button type="button" data-d="63">3 meses</button><button type="button" data-d="126">6 meses</button><button type="button" data-d="252">1 ano</button></div></div>
+        <label><span>Deposito por mês</span><span class="campo"><input name="dep" type="number" step="1" min="0" inputmode="decimal"></span><b data-m></b></label>
+        <label><span>Quero chegar em<small>opcional</small></span><span class="campo"><input name="alvo" type="number" step="1" min="0" inputmode="decimal" placeholder="–"></span><b data-m></b></label>
+        <button type="button" class="link" id="pj-conta">Usar minha conta e meu plano</button>
+      </form>
+      <div class="pj-res">
+        <div id="pj-aviso"></div>
+        <div id="pj-titulo" aria-live="polite"></div>
+        <div id="pj-graf"></div>
+        <div id="pj-fatos" class="fatos"></div>
+        <div id="pj-tab"></div>
+        <p class="hint">São 1.000 caminhos sorteados com os seus números. Não é previsão: quantos dias você bate o take é um palpite seu até o Diário ter histórico suficiente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TESTES ===================== -->
+  <section class="page" id="page-stats">
+    <div class="page-head"><h1>Testes</h1><p>O que funcionou e o que não funcionou no histórico, já com custos.</p></div>
+    <h2>Tudo o que já testei, do melhor ao pior</h2>
+    <p class="hint">Robôs e regras originais dos autores, no histórico mais longo que o MT5 entrega. Para passar, tem de ganhar em todos os períodos, em pares novos e com folga contra a sorte.</p>
+    <div id="ranking"></div>
+    <div class="duas iguais" style="margin-top:20px">
+      <div><h2>Setups do Brooks no <span id="bt-alvo"></span></h2><p class="hint">Só o gráfico que está aberto e só os últimos meses. Troque o par ou o tempo no Gráfico para ver outro.</p><div id="bt"></div></div>
+      <div><h2>Teste ao vivo do ouro</h2><div id="forward"></div><h2>Pesquisas já feitas</h2><div id="pesquisas"></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== AJUSTES ===================== -->
+  <section class="page" id="page-ajustes">
+    <div class="page-head"><h1>Ajustes</h1></div>
+    <div class="duas iguais">
+      <div><h2>Aparência</h2>
+        <div class="row-set"><span>Tema</span><div id="tema" class="segmented"><button data-v="auto">Auto</button><button data-v="dark">Escuro</button><button data-v="light">Claro</button></div></div>
+        <label class="switch-row">Mostrar o tempo maior embaixo do gráfico<input type="checkbox" id="op-ctx"><span class="switch"></span></label>
+        <label class="switch-row">Desenhos grudam na vela<input type="checkbox" id="op-ima"><span class="switch"></span></label>
+        <p class="hint">O que aparece no gráfico fica em Gráfico, botão "O que mostrar".</p>
+        <h2>Regras de risco</h2><p class="hint">Take, loss, risco e limites ficam num lugar só, no Diário.</p><button type="button" class="btn-ghost" data-page="dia">Abrir meu plano</button>
+        <h2>Conexão</h2><div id="account" class="kv"></div><p id="relogio" class="hint"></p>
+        <button id="reconnect" class="btn-ghost">Reconectar MT5</button>
+        <p class="hint">O ForexVybe nunca opera sozinho. Ordens só saem quando você clica em Operar, com a boleta ligada.</p>
+      </div><div>
+        <div id="tg"><h2>Aviso no celular</h2><p class="hint" id="tg-txt">…</p>
+          <form id="tg-form" hidden><ol class="tg-passos"><li>No Telegram, fale com <b>@BotFather</b> e mande <b>/newbot</b>. Ele cria o bot e mostra uma chave.</li><li>Abra o bot que você criou e mande um oi.</li><li>Cole a chave aqui. Ela fica só neste PC.</li></ol>
+            <input name="token" type="password" autocomplete="off" spellcheck="false" aria-label="Chave do bot" placeholder="Chave do bot"><button type="submit" class="btn-primary">Conectar</button></form>
+          <div id="tg-on" hidden><button type="button" class="btn-ghost" id="tg-teste">Mandar teste</button> <button type="button" class="link" id="tg-off">Desligar</button></div>
+          <p class="hint" id="tg-msg" role="status"></p></div>
+        <h2>Cópia dos seus dados</h2><p class="hint" id="copia-txt">…</p><a class="btn-ghost" id="copia-baixar" href="/api/copia/baixar" download>Baixar cópia</a>
+        <div id="acesso-sec"><h2>Abrir no MacBook</h2><p class="hint">No Mac, no mesmo Wi-Fi, abra este link uma vez:</p><code id="acesso-link">…</code></div></div>
+    </div>
+    <p class="credit">Gráficos: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a> · Calendário: ForexFactory</p>
+  </section>
+</main>
+
+<dialog id="busca" aria-label="Buscar"><input id="busca-q" type="text" placeholder="Procurar: EURJPY, ouro é XAUUSD, H1…" autocomplete="off" spellcheck="false" aria-label="Buscar par, tempo ou página"><div id="busca-l" role="listbox"></div></dialog>
+<dialog id="op-detalhe" class="op-detalhe"><div id="op-detalhe-corpo"></div>
+  <form method="dialog"><button class="btn-primary">Fechar</button></form></dialog>
+
+<div id="tools-menu" hidden></div>
+<dialog id="ind-janela" aria-label="Indicadores"></dialog>
+<dialog id="ind-cfg" aria-label="Ajustar indicador"></dialog>
+<dialog id="ajuda">
+  <h2>Como ler o ForexVybe</h2>
+  <dl>
+    <dt>Abas de pares</dt><dd>Em cima do gráfico. O + abre outro par numa aba nova, e cada aba guarda o tempo e os indicadores dela. Trocar de par na faixa do topo vai para a aba dele, se ela existir; se não, troca o par da aba aberta.</dd>
+    <dt>Agora</dt><dd>A conclusão juntando suas regras, o horário, as notícias, suas posições e os setups. Se olhar só uma coisa, olhe esta.</dd>
+    <dt>Setup</dt><dd>O setup atual: onde entrar, stop, alvos e lote. Os que perderam dinheiro no teste ficam escondidos; ligue em "O que mostrar".</dd>
+    <dt>Minha visão</dt><dd>Troque por um robô e veja o gráfico pelos olhos dele: o que ele vigia, onde operou e o que espera agora.</dd>
+    <dt>O que mostrar</dt><dd>Liga e desliga zonas, estrutura, cenários, faixa provável, liquidez, FVG, Fibonacci e sessões.</dd>
+    <dt>Zonas</dt><dd>Faixa verde embaixo do preço é suporte; vermelha em cima é resistência. As do tempo maior são largas: por isso aparecem só com as bordas.</dd>
+    <dt>Linhas, canais e funis</dt><dd>Linha cheia tem 3 toques ou mais; pontilhada clara tem 2 e ainda não confirmou. Canal tem bordas paralelas; no funil elas vão se fechando. Clique no nome para ver a explicação.</dd>
+    <dt>Notícias</dt><dd>Calendário econômico da semana. Perto de notícia de alto impacto da moeda do par, o ForexVybe manda esperar.</dd>
+    <dt>Posição de compra e de venda</dt><dd>Na barra da esquerda. A setinha ao lado de cada botão abre as outras ferramentas do grupo. Clique onde quer entrar e puxe o alvo, o stop e a lateral. Mostra pips, dinheiro e, no passado, o que teria acontecido. "Levar para a boleta" só preenche: nada é enviado.</dd>
+    <dt>Indicadores</dt><dd>Clique para adicionar; a estrela guarda nos favoritos. No gráfico, passe o mouse no nome para esconder, ajustar ou remover.</dd>
+    <dt>Desenhos</dt><dd>Ctrl+Z desfaz e Ctrl+Y refaz. O cadeado trava tudo no lugar e o olho esconde, sem apagar.</dd>
+    <dt>VWAP ancorada e perfil de volume</dt><dd>O volume do forex no MT5 conta quantas vezes o preço mudou, não o dinheiro negociado.</dd>
+    <dt>Puxar stop e take</dt><dd>Com uma operação aberta, puxe a linha ou a etiqueta no gráfico. Ao soltar, a mudança vai para o MT5. Esc cancela.</dd>
+    <dt>Lote</dt><dd>No gráfico, marque a entrada e o stop: mostra o lote que cabe no seu plano e quanto você arrisca com outro.</dd>
+    <dt>Revisão</dt><dd>No Diário: de onde veio o resultado do dia e o que pesou, trade por trade.</dd>
+    <dt>Horários</dt><dd>Clique na sessão, no topo, para ver a melhor hora de operar o par aberto, o porquê, e quando cada bolsa abre e fecha.</dd>
+    <dt>Projeção</dt><dd>Simula 1.000 caminhos da sua banca com o take e o loss do dia que você escolher.</dd>
+    <dt>"0,5x o risco"</dt><dd>Resultado em múltiplos do que você arriscou.</dd>
+    <dt>Faixa vermelha</dt><dd>Há posição sem stop. Mostra quantos pips faltam para zerar a conta e toca até você colocar o stop no MT5.</dd>
+    <dt>Padrões de reversão</dt><dd>Passe o mouse no nome, nas letras (H1, L2, T, F) ou nas setas (no celular, toque) para ver o que é e o que costuma vir depois. Ombro-cabeça-ombro, topo e fundo duplo, martelo, engolfo e estrelas. A linha tracejada é o pescoço: sem fechar além dela, o padrão não existe.</dd>
+    <dt>Notícias e aberturas</dt><dd>Linhas em pé no gráfico: vermelha é notícia forte, laranja é média, azul é abertura de mercado.</dd>
+    <dt>Treino</dt><dd>Replay de um trecho antigo do mercado. Espaço ou seta para a direita avança uma barra.</dd>
+    <dt>Diário</dt><dd>O dia contra o seu plano e o calendário com o resultado de cada dia. Clique num dia para ver os trades e classificá-los.</dd>
+  </dl>
+  <form method="dialog"><button class="btn-primary">Entendi</button></form>
+</dialog>
+
+<script src="vendor/lightweight-charts.standalone.production.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
